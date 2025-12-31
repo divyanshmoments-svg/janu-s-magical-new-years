@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 40% 13%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 35% 18%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 35% 18%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 340 75% 65%;
+    --primary-foreground: 220 40% 10%;
+
+    --secondary: 220 30% 25%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 220 30% 22%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 45 100% 70%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 25%;
+    --input: 220 30% 25%;
+    --ring: 340 75% 65%;
+
+    --radius: 1rem;
+
+    /* Custom romantic colors on navy */
+    --navy: 220 40% 13%;
+    --navy-light: 220 35% 20%;
+    --rose: 340 75% 65%;
+    --rose-light: 340 80% 80%;
+    --gold: 45 100% 65%;
+    --gold-light: 45 100% 80%;
+    --cream: 45 50% 92%;
+
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(220 40% 13%) 0%, hsl(220 35% 18%) 50%, hsl(220 30% 22%) 100%);
+    --gradient-love: linear-gradient(135deg, hsl(var(--rose)) 0%, hsl(var(--rose-light)) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(220 35% 22% / 0.9) 0%, hsl(220 30% 18% / 0.95) 100%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--rose) / 0.3);
+    --shadow-soft: 0 10px 40px hsl(220 40% 5% / 0.4);
+    --shadow-card: 0 20px 60px hsl(220 40% 5% / 0.5);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-quicksand;
+    background: var(--gradient-romantic);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .font-romantic {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .font-quicksand {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .text-gradient-love {
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-romantic {
+    background: var(--gradient-romantic);
+  }
+
+  .bg-card-romantic {
+    background: var(--gradient-card);
+  }
+
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-romantic {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px hsl(var(--rose) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px hsl(var(--rose) / 0.5);
+    }
+  }
+
+  @keyframes fade-in-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes twinkle {
+    0%, 100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+}
